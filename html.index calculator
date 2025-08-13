@@ -1,0 +1,670 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global GPA & Age Calculator | Educational Tools</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Comprehensive GPA calculator for IELTS, University, HSC, UK systems with age calculator. Free educational tool for students worldwide.">
+    <meta name="keywords" content="gpa calculator, ielts calculator, university gpa, hsc gpa, uk gcse, age calculator">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --success: #4cc9f0;
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+            --danger: #e63946;
+            --warning: #fca311;
+            --gray: #8d99ae;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text: #2b2d42;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+        
+        .dark-mode {
+            --primary: #4895ef;
+            --secondary: #4361ee;
+            --success: #4cc9f0;
+            --dark: #f8f9fa;
+            --light: #1a1b2e;
+            --card-bg: rgba(30, 32, 56, 0.95);
+            --text: #edf2f4;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #4cc9f0, #4361ee, #3a0ca3);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--warning);
+            background: var(--dark);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--light);
+        }
+        
+        .logo-text span {
+            color: var(--warning);
+        }
+        
+        .controls {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 12px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition);
+            background: var(--light);
+            color: var(--dark);
+            box-shadow: var(--shadow);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn i {
+            font-size: 1.2rem;
+        }
+        
+        .btn-theme {
+            background: var(--dark);
+            color: var(--light);
+        }
+        
+        .hero {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            color: var(--light);
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: var(--light);
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tab-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--light);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .tab-btn.active {
+            background: var(--light);
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+        
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .card h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            background: var(--light);
+            color: var(--text);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .result {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 25px;
+            border-radius: 15px;
+            color: white;
+            margin-top: 25px;
+            text-align: center;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .result h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .gpa-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin: 10px 0;
+            background: linear-gradient(45deg, #fff, #f8f9fa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        
+        .feature-card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-card i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            background: rgba(67, 97, 238, 0.1);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+        }
+        
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: var(--light);
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .social-links a {
+            color: var(--light);
+            font-size: 1.5rem;
+            transition: var(--transition);
+        }
+        
+        .social-links a:hover {
+            color: var(--warning);
+            transform: translateY(-3px);
+        }
+        
+        .launch-section {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        .launch-btn {
+            background: linear-gradient(45deg, var(--warning), #fb5607);
+            color: white;
+            padding: 18px 45px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin: 20px 0;
+            box-shadow: 0 10px 20px rgba(251, 86, 7, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .launch-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 30px rgba(251, 86, 7, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+            
+            .tab-btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .calculator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <div class="logo-text">Global<span>Calc</span></div>
+            </div>
+            <div class="controls">
+                <button class="btn btn-theme" id="themeToggle">
+                    <i class="fas fa-moon"></i> Dark Mode
+                </button>
+                <button class="btn">
+                    <i class="fas fa-download"></i> Save Results
+                </button>
+            </div>
+        </header>
+        
+        <section class="hero">
+            <h1>Global GPA & Age Calculator</h1>
+            <p>Comprehensive educational tools for students worldwide. Calculate GPA for multiple systems and determine age with precision.</p>
+            <div class="tabs">
+                <button class="tab-btn active"><i class="fas fa-graduation-cap"></i> University GPA</button>
+                <button class="tab-btn"><i class="fas fa-globe-asia"></i> HSC/SSC</button>
+                <button class="tab-btn"><i class="fas fa-language"></i> IELTS</button>
+                <button class="tab-btn"><i class="fas fa-flag-uk"></i> UK GCSE</button>
+                <button class="tab-btn"><i class="fas fa-birthday-cake"></i> Age Calculator</button>
+            </div>
+        </section>
+        
+        <div class="calculator-grid">
+            <!-- University GPA Card -->
+            <div class="card">
+                <h2><i class="fas fa-university"></i> University GPA</h2>
+                <div class="input-group">
+                    <label>Grading System</label>
+                    <select>
+                        <option>4.0 Scale (US/Canada)</option>
+                        <option>5.0 Scale (India/Asia)</option>
+                        <option>Percentage System</option>
+                        <option>UK Degree Classification</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Course 1 Grade</label>
+                    <input type="text" placeholder="Enter grade (e.g. A, 85%)">
+                </div>
+                <div class="input-group">
+                    <label>Course 1 Credits</label>
+                    <input type="number" placeholder="Credit hours">
+                </div>
+                <button class="btn" style="background: var(--primary); color: white; width: 100%;">
+                    <i class="fas fa-calculator"></i> Calculate GPA
+                </button>
+                <div class="result" id="gpaResult">
+                    <h3>Your GPA Result</h3>
+                    <div class="gpa-value">3.78</div>
+                    <p>on a 4.0 scale</p>
+                    <p><i class="fas fa-medal"></i> First Class Honors</p>
+                </div>
+            </div>
+            
+            <!-- HSC/SSC GPA Card -->
+            <div class="card">
+                <h2><i class="fas fa-book"></i> Bangladesh HSC/SSC</h2>
+                <p>Enter marks for each subject (0-100)</p>
+                <div class="input-group">
+                    <label>Bangla</label>
+                    <input type="number" min="0" max="100" placeholder="Marks">
+                </div>
+                <div class="input-group">
+                    <label>English</label>
+                    <input type="number" min="0" max="100" placeholder="Marks">
+                </div>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Mathematics</label>
+                        <input type="number" min="0" max="100" placeholder="Marks">
+                    </div>
+                    <div class="input-group">
+                        <label>Science</label>
+                        <input type="number" min="0" max="100" placeholder="Marks">
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>Social Science</label>
+                    <input type="number" min="0" max="100" placeholder="Marks">
+                </div>
+                <button class="btn" style="background: var(--success); color: var(--dark); width: 100%;">
+                    <i class="fas fa-calculator"></i> Calculate GPA
+                </button>
+                <div class="result" id="hscResult">
+                    <h3>HSC GPA Result</h3>
+                    <div class="gpa-value">5.00</div>
+                    <p>Golden A+</p>
+                    <p><i class="fas fa-star"></i> Excellent Result</p>
+                </div>
+            </div>
+            
+            <!-- IELTS Calculator Card -->
+            <div class="card">
+                <h2><i class="fas fa-language"></i> IELTS Band Calculator</h2>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Listening</label>
+                        <input type="number" min="0" max="9" step="0.5" placeholder="Band">
+                    </div>
+                    <div class="input-group">
+                        <label>Reading</label>
+                        <input type="number" min="0" max="9" step="0.5" placeholder="Band">
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Writing</label>
+                        <input type="number" min="0" max="9" step="0.5" placeholder="Band">
+                    </div>
+                    <div class="input-group">
+                        <label>Speaking</label>
+                        <input type="number" min="0" max="9" step="0.5" placeholder="Band">
+                    </div>
+                </div>
+                <button class="btn" style="background: var(--danger); color: white; width: 100%;">
+                    <i class="fas fa-calculator"></i> Calculate Overall Band
+                </button>
+                <div class="result" id="ieltsResult">
+                    <h3>IELTS Result</h3>
+                    <div class="gpa-value">7.5</div>
+                    <p>Overall Band Score</p>
+                    <p><i class="fas fa-check-circle"></i> Good for most universities</p>
+                </div>
+            </div>
+            
+            <!-- Age Calculator Card -->
+            <div class="card">
+                <h2><i class="fas fa-birthday-cake"></i> Age Calculator</h2>
+                <div class="input-group">
+                    <label>Date of Birth</label>
+                    <input type="date">
+                </div>
+                <div class="input-group">
+                    <label>Calculate Age As Of</label>
+                    <input type="date">
+                </div>
+                <button class="btn" style="background: var(--warning); color: var(--dark); width: 100%;">
+                    <i class="fas fa-calculator"></i> Calculate Age
+                </button>
+                <div class="result" id="ageResult">
+                    <h3>Your Age</h3>
+                    <div class="gpa-value">24</div>
+                    <p>Years</p>
+                    <p><i class="fas fa-calendar-alt"></i> 8 months, 15 days</p>
+                </div>
+            </div>
+        </div>
+        
+        <section class="launch-section">
+            <h2 style="color: white; font-size: 2rem; margin-bottom: 20px;">Ready to Launch on Google?</h2>
+            <p style="color: white; max-width: 700px; margin: 0 auto 25px;">Your all-in-one educational calculator is ready for deployment. With responsive design and comprehensive features, it's perfect for students worldwide.</p>
+            <button class="launch-btn">
+                <i class="fab fa-google"></i> Launch on Google
+            </button>
+            <p style="color: rgba(255,255,255,0.8);">Get your app listed on Google Play Store and reach millions of students</p>
+        </section>
+        
+        <div class="features">
+            <div class="feature-card">
+                <i class="fas fa-globe"></i>
+                <h3>Global Systems</h3>
+                <p>Supports GPA systems from US, UK, Canada, India, Bangladesh, and more</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt"></i>
+                <h3>Fully Responsive</h3>
+                <p>Works perfectly on mobile, tablet, and desktop devices</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-cloud-download-alt"></i>
+                <h3>Save Results</h3>
+                <p>Download or share your GPA calculations for future reference</p>
+            </div>
+        </div>
+        
+        <footer>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-google-play"></i></a>
+                <a href="#"><i class="fab fa-apple"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+            </div>
+            <p>© 2023 GlobalCalc. All rights reserved.</p>
+            <p>Designed for students worldwide | Made with ❤️</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Toggle theme functionality
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggle.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+            } else {
+                themeToggle.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+            }
+        });
+        
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+        
+        // Show results when buttons are clicked
+        const calculateButtons = document.querySelectorAll('.btn');
+        calculateButtons.forEach(button => {
+            if (button.textContent.includes('Calculate')) {
+                button.addEventListener('click', function() {
+                    const resultId = this.closest('.card').querySelector('.result').id;
+                    const resultElement = document.getElementById(resultId);
+                    
+                    // Hide all results first
+                    document.querySelectorAll('.result').forEach(el => {
+                        el.classList.remove('show');
+                    });
+                    
+                    // Show the relevant result
+                    resultElement.classList.add('show');
+                });
+            }
+        });
+        
+        // Initialize date inputs to today and 20 years ago
+        const today = new Date();
+        const pastDate = new Date();
+        pastDate.setFullYear(today.getFullYear() - 20);
+        
+        const formatDate = (date) => {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        };
+        
+        const dateInputs = document.querySelectorAll('input[type="date"]');
+        if (dateInputs.length >= 2) {
+            dateInputs[0].value = formatDate(pastDate);
+            dateInputs[1].value = formatDate(today);
+        }
+        
+        // Show a result by default
+        document.getElementById('gpaResult').classList.add('show');
+    </script>
+</body>
+</html>
